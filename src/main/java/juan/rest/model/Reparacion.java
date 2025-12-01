@@ -18,6 +18,8 @@ import lombok.ToString;
 import java.util.HashSet;
 import java.util.Set;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+
 @Entity
 @Getter
 @Setter
@@ -36,6 +38,7 @@ public class Reparacion {
     private float coste;
 
     @ManyToMany
+    @JsonBackReference
     @JoinTable(name = "reparacion_pieza", joinColumns = @JoinColumn(name = "reparacion_id"), inverseJoinColumns = @JoinColumn(name = "pieza_id"))
 
     @Builder.Default

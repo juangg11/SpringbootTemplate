@@ -49,12 +49,4 @@ public class PiezaService {
         piezaJpaRepository.deleteById(id);
         return result;
     }
-
-    /*
-     * public List<Department> getByName(String name){
-     * var result = departmentJpaRepository.findByName(name);
-     * if (result.isEmpty()) throw new DepartmentNotFoundException(name);
-     * return result;
-     * }
-     */
 }
