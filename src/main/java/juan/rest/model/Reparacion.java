@@ -2,7 +2,6 @@ package juan.rest.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
@@ -37,11 +36,7 @@ public class Reparacion {
     private float coste;
 
     @ManyToMany
-    @JoinTable(
-        name = "reparacion_pieza",
-        joinColumns = @JoinColumn(name = "reparacion_id"),
-        inverseJoinColumns = @JoinColumn(name = "pieza_id")
-    )
+    @JoinTable(name = "reparacion_pieza", joinColumns = @JoinColumn(name = "reparacion_id"), inverseJoinColumns = @JoinColumn(name = "pieza_id"))
 
     @Builder.Default
     private Set<Pieza> piezas = new HashSet<>();

@@ -37,7 +37,7 @@ public class AuthenticationController {
     @PostMapping("/login")
     public String authenticateUser(@RequestBody loginUserDTO user) {
         Authentication authentication = authenticationManager.authenticate(
-                new org.springframework.security.authentication.UsernamePasswordAuthenticationToken(user.username(),
+                new org.springframework.security.authentication.UsernamePasswordAuthenticationToken(user.email(),
                         user.password()));
         final UserDetails userDetails = (UserDetails) authentication.getPrincipal();
         return jwtUtils.generateToken(userDetails.getUsername());

@@ -19,10 +19,6 @@ import java.util.List;
 
 public class PiezaController {
     private final PiezaService piezaService;
-    // private final DepartmentRepository departmentRepository;
-
-    // Métodos
-    // Endpoint GET /department
 
     @GetMapping
     public List<Pieza> index() {

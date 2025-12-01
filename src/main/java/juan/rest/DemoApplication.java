@@ -22,7 +22,7 @@ public class DemoApplication {
 		return args -> {
 			if (UserRepository.count() == 0) {
 				User admin = User.builder()
-						.email("admin")
+						.email("admin@gmail.com")
 						.password(passwordEncoder.encode("admin123"))
 						.build();
 				UserRepository.save(admin);
