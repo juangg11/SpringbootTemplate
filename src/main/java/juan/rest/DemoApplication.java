@@ -1,7 +1,12 @@
 package juan.rest;
 
+import juan.rest.model.User;
+import juan.rest.repository.UserJpaRepository;
+import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 @SpringBootApplication
 public class DemoApplication {
@@ -10,21 +15,17 @@ public class DemoApplication {
 		SpringApplication.run(DemoApplication.class, args);
 	}
 
-	@org.springframework.context.annotation.Bean
-	public org.springframework.boot.CommandLineRunner initData(
-			juan.rest.repository.EmployeeJpaRepository employeeRepository,
-			org.springframework.security.crypto.password.PasswordEncoder passwordEncoder) {
+	@Bean
+	public CommandLineRunner initData(
+			UserJpaRepository UserRepository,
+			PasswordEncoder passwordEncoder) {
 		return args -> {
-			if (employeeRepository.count() == 0) {
-				juan.rest.model.Employee admin = juan.rest.model.Employee.builder()
-						.dni("12345678A")
-						.name("Admin User")
-						.username("admin")
+			if (UserRepository.count() == 0) {
+				User admin = User.builder()
+						.email("admin")
 						.password(passwordEncoder.encode("admin123"))
-						.isAdmin(true)
 						.build();
-				employeeRepository.save(admin);
-				System.out.println("Usuario ADMIN creado: username='admin', password='admin123'");
+				UserRepository.save(admin);
 			}
 		};
 	}

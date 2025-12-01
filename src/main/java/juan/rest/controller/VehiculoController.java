@@ -1,7 +1,7 @@
 package juan.rest.controller;
 
-import juan.rest.dto.NewEmployeeDTO;
-import juan.rest.service.EmployeeService;
+import juan.rest.dto.NewVehiculoDTO;
+import juan.rest.service.VehiculoService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

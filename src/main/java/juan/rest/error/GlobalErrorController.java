@@ -11,21 +11,30 @@ import java.net.URI;
 @RestControllerAdvice
 public class GlobalErrorController extends ResponseEntityExceptionHandler {
 
-    @ExceptionHandler(DepartmentNotFoundException.class)
+    @ExceptionHandler(PiezaNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
-    public ProblemDetail handleDepartmentNotFound(DepartmentNotFoundException ex) {
+    public ProblemDetail handleDepartmentNotFound(PiezaNotFoundException ex) {
         ProblemDetail result = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
-        result.setTitle("Departamento no encontrado");
-        result.setType(URI.create("http://localhost:8080/errors/department-not-found"));
+        result.setTitle("Pieza no encontrada");
+        result.setType(URI.create("http://localhost:8080/errors/pieza-not-found"));
         return result;
     }
 
-    @ExceptionHandler(EmployeeNotFoundException.class)
+    @ExceptionHandler(ReparacionNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
-    public ProblemDetail handleEmployeeNotFound(EmployeeNotFoundException ex) {
+    public ProblemDetail handleEmployeeNotFound(ReparacionNotFoundException ex) {
         ProblemDetail result = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
-        result.setTitle("Empleado no encontrado");
-        result.setType(URI.create("http://localhost:8080/errors/employee-not-found"));
+        result.setTitle("Reparacion no encontrada");
+        result.setType(URI.create("http://localhost:8080/errors/reparacion-not-found"));
+        return result;
+    }
+
+    @ExceptionHandler(VehiculoNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ProblemDetail handleEmployeeNotFound(VehiculoNotFoundException ex) {
+        ProblemDetail result = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+        result.setTitle("Vehiculo no encontrado");
+        result.setType(URI.create("http://localhost:8080/errors/vehiculo-not-found"));
         return result;
     }
 }

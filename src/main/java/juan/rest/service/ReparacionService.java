@@ -1,9 +1,9 @@
 package juan.rest.service;
 
-import juan.rest.dto.NewUserDTO;
-import juan.rest.model.User;
-import juan.rest.repository.DepartmentJpaRepository;
-import juan.rest.repository.UserJpaRepository;
+import juan.rest.dto.NewReparacionDTO;
+import juan.rest.model.Reparacion;
+import juan.rest.repository.PiezaJpaRepository;
+import juan.rest.repository.ReparacionJpaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -20,8 +20,6 @@ public class ReparacionService {
 
     public Reparacion add(NewReparacionDTO dto) {
         var result = reparacionJpaRepository.findById(dto.id());
-        if (result.isPresent())
-            throw new RuntimeException("Ya existe esa reparacion " + dto.id());
         var nuevoReparacion = Reparacion.builder().fecha(dto.fecha()).coste(dto.coste()).build();
 
         if (dto.piezaIds() != null && !dto.piezaIds().isEmpty()) {

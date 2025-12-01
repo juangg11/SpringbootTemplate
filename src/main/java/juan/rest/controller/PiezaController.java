@@ -1,9 +1,9 @@
 package juan.rest.controller;
 
-import juan.rest.dto.NewDepartmentDTO;
-import juan.rest.model.Department;
+import juan.rest.dto.NewPiezaDTO;
+import juan.rest.model.Pieza;
 
-import juan.rest.service.DepartmentService;
+import juan.rest.service.PiezaService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

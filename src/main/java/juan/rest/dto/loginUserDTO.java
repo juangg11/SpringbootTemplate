@@ -1,6 +1,6 @@
 package juan.rest.dto;
 
-public record loginEmployeeDTO(
+public record loginUserDTO(
         String username,
         String password) {
 }

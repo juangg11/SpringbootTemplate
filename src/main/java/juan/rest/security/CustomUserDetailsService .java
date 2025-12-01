@@ -1,6 +1,6 @@
 package juan.rest.security;
 
-import juan.rest.repository.EmployeeJpaRepository;
+import juan.rest.repository.UserJpaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -9,12 +9,12 @@ import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
-public class EmployeeUserDetailsService implements UserDetailsService {
-    private final EmployeeJpaRepository employeeJpaRepository;
+public class CustomUserDetailsService  implements UserDetailsService {
+    private final UserJpaRepository userJpaRepository;
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        return employeeJpaRepository.findFirstByUsername(username)
+        return userJpaRepository.findByEmail(username)
                 .orElseThrow(() -> new UsernameNotFoundException("El usuario no existe"));
     }
 }

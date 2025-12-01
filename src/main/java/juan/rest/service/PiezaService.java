@@ -1,13 +1,10 @@
 package juan.rest.service;
-import juan.rest.dto.NewEmployeeDTO;
-import juan.rest.error.DepartmentNotFoundException;
-import juan.rest.model.Department;
-import juan.rest.repository.DepartmentJpaRepository;
+import juan.rest.dto.NewPiezaDTO;
+import juan.rest.error.PiezaNotFoundException;
+import juan.rest.model.Pieza;
+import juan.rest.repository.PiezaJpaRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import juan.rest.dto.NewDepartmentDTO;
-import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 import java.util.Optional;

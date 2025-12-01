@@ -1,8 +1,8 @@
 package juan.rest.controller;
 
-import juan.rest.dto.NewUserDTO;
-import juan.rest.model.User;
-import juan.rest.service.UserService;
+import juan.rest.dto.NewReparacionDTO;
+import juan.rest.model.Reparacion;
+import juan.rest.service.ReparacionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

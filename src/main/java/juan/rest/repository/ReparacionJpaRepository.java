@@ -1,6 +1,6 @@
 package juan.rest.repository;
 
-import juan.rest.model.User;
+import juan.rest.model.Reparacion;
 
 import java.util.Optional;
 
