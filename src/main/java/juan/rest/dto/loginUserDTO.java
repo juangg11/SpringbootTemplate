@@ -1,6 +1,8 @@
 package juan.rest.dto;
 
+import jakarta.validation.constraints.*;
+
 public record loginUserDTO(
-                String email,
-                String password) {
+        @Email String email,
+        @Size(min = 8, max = 30) String password) {
 }

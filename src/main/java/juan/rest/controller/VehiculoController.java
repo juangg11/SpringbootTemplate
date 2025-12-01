@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/private/vehiculo")
+@RequestMapping("api/private/vehiculo")
 @RequiredArgsConstructor
 public class VehiculoController {
     private final VehiculoService vehiculoService;

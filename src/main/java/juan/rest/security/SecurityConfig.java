@@ -36,9 +36,10 @@ public class SecurityConfig {
                 .sessionManagement(s -> s.sessionCreationPolicy(
                         org.springframework.security.config.http.SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests((authz) -> authz
-                        .requestMatchers("/api/private/**").authenticated()
+                        .requestMatchers("/api/login", "/api/register").permitAll()
                         .requestMatchers("/docs/**", "/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**")
                         .permitAll()
+                        .requestMatchers("/api/private/**").authenticated()
                         .anyRequest().permitAll())
                 .csrf((csrf) -> {
                     csrf.disable();

@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.Valid;
 
 @RestController
-@RequestMapping("/private/reparacion")
+@RequestMapping("api/private/reparacion")
 @RequiredArgsConstructor
 public class ReparacionController {
     private final ReparacionService reparacionService;
