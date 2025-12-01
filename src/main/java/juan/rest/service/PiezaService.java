@@ -29,7 +29,7 @@ public class PiezaService {
     public Pieza add(NewPiezaDTO dto) {
         var result = piezaJpaRepository.findByNombre(dto.nombre());
         if (result.isPresent())
-            throw new RuntimeException("Ya existe ese nombre de pieza " + dto.nombre());
+            throw new PiezaNotFoundException("Ya existe ese nombre de pieza " + dto.nombre());
         var nuevaPieza = Pieza.builder().nombre(dto.nombre()).coste(dto.coste()).build();
         return piezaJpaRepository.save(nuevaPieza);
     }

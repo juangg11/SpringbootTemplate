@@ -3,6 +3,8 @@ package juan.rest.model;
 import java.util.HashSet;
 import java.util.Set;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -23,6 +25,7 @@ public class Vehiculo {
     private String modelo;
 
     @OneToMany(mappedBy = "vehiculo")
+    @JsonIgnoreProperties("vehiculo")
     @Builder.Default
     private Set<Reparacion> reparaciones = new HashSet<>();
 }
