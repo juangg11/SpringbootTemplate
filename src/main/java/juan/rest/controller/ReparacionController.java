@@ -11,13 +11,13 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.Valid;
 
 @RestController
-@RequestMapping("/private/user")
+@RequestMapping("/private/reparacion")
 @RequiredArgsConstructor
-public class UserController {
-    private final UserService userService;
+public class ReparacionController {
+    private final ReparacionService reparacionService;
 
     @PostMapping
-    public ResponseEntity<User> createUser(@Valid @RequestBody NewUserDTO newUserDTO) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(userService.add(newUserDTO));
+    public ResponseEntity<Reparacion> createReparacion(@Valid @RequestBody NewReparacionDTO newReparacionDTO) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(reparacionService.add(newReparacionDTO));
     }
 }

@@ -19,14 +19,13 @@ import lombok.*;
 @Builder
 
 @Entity
-public class Department {
+public class Pieza {
     @Id
     @GeneratedValue
     private Long id;
-    private String name;
-    private String phone;
-    private String email;
+    private String nombre;
+    private float coste;
 
-    @ManyToMany(mappedBy = "departments")
-    private Set<User> users = new HashSet<>();
+    @ManyToMany(mappedBy = "piezas")
+    private Set<Reparacion> reparaciones = new HashSet<>();
 }

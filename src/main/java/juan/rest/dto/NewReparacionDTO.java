@@ -5,9 +5,8 @@ import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import java.util.List;
 
-public record NewUserDTO(
-        String name,
-        @NotNull @Email String email,
-        @NotNull @Size(min = 5) String password,
-        List<Long> departmentIds) {
+public record NewReparacionDTO(
+        String fecha,
+        float coste,
+        List<Long> piezaIds) {
 }
